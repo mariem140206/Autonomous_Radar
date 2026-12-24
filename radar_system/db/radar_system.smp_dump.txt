@@ -1,0 +1,71 @@
+
+State Machine - |top|control_top:u_control_unit|control_hardwired:u_hard|st
+Name st.H_HALT st.H_IRQ st.H_LOOP3 st.H_LOOP2 st.H_LOOP1 st.H_MEAS1 st.H_AIM2 st.H_AIM1 st.H_DECODE st.H_FETCH2 st.H_FETCH1 st.H_FETCH0 
+st.H_FETCH0 0 0 0 0 0 0 0 0 0 0 0 0 
+st.H_FETCH1 0 0 0 0 0 0 0 0 0 0 1 1 
+st.H_FETCH2 0 0 0 0 0 0 0 0 0 1 0 1 
+st.H_DECODE 0 0 0 0 0 0 0 0 1 0 0 1 
+st.H_AIM1 0 0 0 0 0 0 0 1 0 0 0 1 
+st.H_AIM2 0 0 0 0 0 0 1 0 0 0 0 1 
+st.H_MEAS1 0 0 0 0 0 1 0 0 0 0 0 1 
+st.H_LOOP1 0 0 0 0 1 0 0 0 0 0 0 1 
+st.H_LOOP2 0 0 0 1 0 0 0 0 0 0 0 1 
+st.H_LOOP3 0 0 1 0 0 0 0 0 0 0 0 1 
+st.H_IRQ 0 1 0 0 0 0 0 0 0 0 0 1 
+st.H_HALT 1 0 0 0 0 0 0 0 0 0 0 1 
+
+State Machine - |top|lcd_ctrl:u_lcd|lcd_controller:u_lcd|state
+Name state.FINISH state.BYTE_DELAY state.PULSE_LOW_WAIT state.PULSE_LOW state.LOW_SETUP_WAIT state.SEND_LOW_SETUP state.PULSE_HIGH_WAIT state.PULSE_HIGH state.HIGH_SETUP_WAIT state.SEND_HIGH_SETUP state.CHAR_LOAD state.LINE2_LOAD state.LINE1_LOAD state.BCD_CONVERT state.BCD_START state.IDLE state.INIT_RAW_DELAY state.INIT_RAW_HIGH_WAIT state.INIT_RAW_HIGH state.INIT_RAW_SETUP_WAIT state.INIT_RAW_SETUP state.INIT_LOAD state.WAIT_POWER 
+state.WAIT_POWER 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+state.INIT_LOAD 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 
+state.INIT_RAW_SETUP 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 
+state.INIT_RAW_SETUP_WAIT 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 1 
+state.INIT_RAW_HIGH 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 
+state.INIT_RAW_HIGH_WAIT 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 1 
+state.INIT_RAW_DELAY 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 
+state.IDLE 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 1 
+state.BCD_START 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 1 
+state.BCD_CONVERT 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 
+state.LINE1_LOAD 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 1 
+state.LINE2_LOAD 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 
+state.CHAR_LOAD 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 
+state.SEND_HIGH_SETUP 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.HIGH_SETUP_WAIT 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.PULSE_HIGH 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.PULSE_HIGH_WAIT 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.SEND_LOW_SETUP 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.LOW_SETUP_WAIT 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.PULSE_LOW 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.PULSE_LOW_WAIT 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.BYTE_DELAY 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+state.FINISH 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+
+State Machine - |top|ultrasonic_unit:u_ultrasonic|state
+Name state.CONVERT state.MEASURE state.WAIT_ECHO state.TRIGGER state.IDLE 
+state.IDLE 0 0 0 0 0 
+state.TRIGGER 0 0 0 1 1 
+state.WAIT_ECHO 0 0 1 0 1 
+state.MEASURE 0 1 0 0 1 
+state.CONVERT 1 0 0 0 1 
+
+State Machine - |top|self_test:u_self_test|state
+Name state.S_START state.S_HOLD state.S_REPORT state.S_MEM_RD_CHK state.S_MEM_RD_WAIT state.S_MEM_RD_SET state.S_MEM_WR state.S_SENS_WAIT state.S_SENS_GO state.S_SERVO_WAIT state.S_SERVO_GO state.S_DONE 
+state.S_DONE 0 0 0 0 0 0 0 0 0 0 0 0 
+state.S_SERVO_GO 0 0 0 0 0 0 0 0 0 0 1 1 
+state.S_SERVO_WAIT 0 0 0 0 0 0 0 0 0 1 0 1 
+state.S_SENS_GO 0 0 0 0 0 0 0 0 1 0 0 1 
+state.S_SENS_WAIT 0 0 0 0 0 0 0 1 0 0 0 1 
+state.S_MEM_WR 0 0 0 0 0 0 1 0 0 0 0 1 
+state.S_MEM_RD_SET 0 0 0 0 0 1 0 0 0 0 0 1 
+state.S_MEM_RD_WAIT 0 0 0 0 1 0 0 0 0 0 0 1 
+state.S_MEM_RD_CHK 0 0 0 1 0 0 0 0 0 0 0 1 
+state.S_REPORT 0 0 1 0 0 0 0 0 0 0 0 1 
+state.S_HOLD 0 1 0 0 0 0 0 0 0 0 0 1 
+state.S_START 1 0 0 0 0 0 0 0 0 0 0 1 
+
+State Machine - |top|median_filter:u_median|state
+Name state.S_CALC state.S_WAIT state.S_REQ state.S_IDLE 
+state.S_IDLE 0 0 0 0 
+state.S_REQ 0 0 1 1 
+state.S_WAIT 0 1 0 1 
+state.S_CALC 1 0 0 1 
